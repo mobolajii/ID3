@@ -1,0 +1,22 @@
+# Build output
+target/
+out/
+build/
+*.class
+*.jar
+
+# IDE files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Dataset (not included, see README)
+src/main/resources/churn_data.csv
+decisionTree.xml
