@@ -4,10 +4,14 @@ import io.github.mobolajii.id3.io.attr.CSVAttribute;
 import io.github.mobolajii.id3.io.attr.ConAtt;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 // Class that holds logic for discretizing values.
 public class BinningDiscretizer {
+
+	// the intervals that were found for each attribute, needed to bin single values later
+	private final HashMap<Integer, ArrayList<Double>> intervalsPerAttribute = new HashMap<>();
 
     /**
      * Discretizes a collection of examples according to the number of bins and the respective attribute ID.
@@ -62,6 +66,7 @@ public class BinningDiscretizer {
     			interval.add(Math.round(tempVal * 100d) / 100d);
     			tempVal += sizeOfInterval;
     		}
+    		intervalsPerAttribute.put(attributeId, interval);
 
 			// afterwards the complete dataset is gone through and the output for the tree is created
     		for (int i = 0; i < examples.size(); i++) {
@@ -87,4 +92,28 @@ public class BinningDiscretizer {
     	}    	
         return null;
     }
+
+    /**
+     * Bins a single value with the intervals that were found for the attribute before.
+     *
+     * @param value       the value to bin
+     * @param attributeId the ID of the attribute
+     * @return the bin as text, or null if the attribute was never discretized
+     */
+    public String getBin(double value, int attributeId) {
+    	ArrayList<Double> interval = intervalsPerAttribute.get(attributeId);
+    	if (interval == null) {
+    		return null;
+    	}
+    	for (int j = 0; j < interval.size(); j++) {
+    		if (value <= interval.get(j)) {
+    			if (j == 0) {
+    				return "kleiner oder gleich " + interval.get(j);
+    			}
+    			return "zwischen " + interval.get(j-1) + "und " + interval.get(j);
+    		}
+    	}
+    	return "mehr als " + interval.get(interval.size()-1);
+    }
 }
+

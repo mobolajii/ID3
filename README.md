@@ -12,6 +12,7 @@ I built it for a uni course. Now I am expanding it. The comments are in English 
 - Cross-validation with accuracy, precision and recall
 - Reduced error pruning, on accuracy, recall or F1
 - Random forest on bootstrap samples with majority vote
+- Small REST service that predicts churn for one customer and shows the decision path
 - Writes the tree to XML with JDOM
 
 ## Data
@@ -31,7 +32,7 @@ Without an argument it looks for `src/main/resources/churn_data.csv`. Run it fro
 ## Tests
     mvn test
 
-There are JUnit tests for the entropy and information gain, splitting the data, binning, building the tree, the performance numbers, the forest and the pruning metrics.
+There are JUnit tests for the entropy and information gain, splitting the data, binning, building the tree, the performance numbers, the forest, the pruning metrics, loading the data and the decision path of the service.
 
 ## Single tree vs random forest
 `Comparison` trains a single tree and a random forest on the same data and prints both:
@@ -79,9 +80,33 @@ That is why the pruner can now prune on recall or F1 instead of accuracy. On the
         tree/              decision tree node
         util/              entropy, ID3 and split helpers
         postprocess/       cross-validation and pruning
+        rest/              small churn REST service
     src/test/java/         JUnit tests
+    compare_sklearn.py     comparison with the scikit-learn decision tree
 
-`Comparison.java` sits next to Main and prints the single tree, forest and pruning numbers.
+## REST service
+A small HTTP service (only the JDK, no framework) that answers if a customer churns and shows the path through the tree as the reason:
+
+    mvn compile
+    java -cp target/classes io.github.mobolajii.id3.rest.ChurnServer src/main/resources/churn_sample.csv 8080
+
+    curl "http://localhost:8080/churn?CreditScore=631&Geography=Germany&Gender=Male&Age=49&Tenure=8&Balance=0&NumOfProducts=3&HasCrCard=1&IsActiveMember=0&EstimatedSalary=31471.6"
+
+answers for example
+
+    {"churn":"1","path":["Age = zwischen 46.5und 59.25","IsActiveMember = 0","NumOfProducts = 3","Tenure = mehr als 7.5","HasCrCard = 1"]}
+
+The continuous values are binned with the same intervals as the training data, the bin labels are still in German like the rest of the output.
+
+## Comparison with scikit-learn
+`compare_sklearn.py` trains the decision tree from scikit-learn on the same sample data, with the same binning and the same split (needs `pip install pandas scikit-learn`):
+
+| | Accuracy | Precision | Recall | Nodes |
+|---|---|---|---|---|
+| My ID3 (Java) | 0.60 | 0.59 | 0.67 | 160 |
+| scikit-learn | 0.71 | 0.70 | 0.73 | 111 |
+
+scikit-learn is clearly better on this data. Their tree has a stopping criterion, mine just splits until the information gain is gone, so mine gets big and specific to the training rows.
 
 ## Credits
 The CSV reader and the CSVAttribute interface come from the course starter code. The tree, binning, cross-validation, pruning and XML export are mine.

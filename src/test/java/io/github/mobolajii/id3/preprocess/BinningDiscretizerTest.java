@@ -65,6 +65,15 @@ public class BinningDiscretizerTest {
 	}
 
 	@Test
+	public void singleValueCanBeBinnedAfterwards() {
+		BinningDiscretizer discretizer = new BinningDiscretizer();
+		discretizer.discretize(4, createDataset(), 0);
+		// the intervals from above are used again for new values
+		assertEquals("kleiner oder gleich 3.25", discretizer.getBin(1.0, 0));
+		assertEquals("mehr als 7.75", discretizer.getBin(11.0, 0));
+	}
+
+	@Test
 	public void sortedValuesFindTheMinimumToo() {
 		// ascending order used to break the minimum search
 		Builder builder = new Builder("Zahl");
