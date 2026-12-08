@@ -51,6 +51,14 @@ public class TreePerformanceUtilsTest {
 	}
 
 	@Test
+	public void perfectTreeHasPerfectF1() {
+		String[][] rows = { { "sonnig", "1" }, { "regnerisch", "0" }, { "sonnig", "1" }, { "sonnig", "1" } };
+		ArrayList<CSVAttribute[]> dataset = createDataset(rows);
+		DecisionTreeNode tree = ID3Utils.generateTree(dataset, 1);
+		assertEquals(1.0, TreePerformanceUtils.getClassF1(dataset, 1, "1", tree), DELTA);
+	}
+
+	@Test
 	public void getClassAccuracyReturnsAccuracy() {
 		String[][] rows = { { "sonnig", "1" }, { "regnerisch", "0" }, { "sonnig", "1" }, { "sonnig", "1" } };
 		ArrayList<CSVAttribute[]> dataset = createDataset(rows);

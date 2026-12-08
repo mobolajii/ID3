@@ -79,5 +79,18 @@ public class TreePerformanceUtils {
 	public static double getClassAccuracy(List<CSVAttribute[]> examples, int labelIndex, DecisionTreeNode root) {
 		return getTreePerformance(examples, labelIndex, null, root)[0];
 	}
+
+	// recall of the positive class
+	@SuppressWarnings("rawtypes")
+	public static double getClassRecall(List<CSVAttribute[]> examples, int labelIndex, String positiveLabelValue, DecisionTreeNode root) {
+		return getTreePerformance(examples, labelIndex, positiveLabelValue, root)[2];
+	}
+
+	// f1 from precision and recall
+	@SuppressWarnings("rawtypes")
+	public static double getClassF1(List<CSVAttribute[]> examples, int labelIndex, String positiveLabelValue, DecisionTreeNode root) {
+		double[] performance = getTreePerformance(examples, labelIndex, positiveLabelValue, root);
+		return 2 * performance[1] * performance[2] / (performance[1] + performance[2]);
+	}
 }
 

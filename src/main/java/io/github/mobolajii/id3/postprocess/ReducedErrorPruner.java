@@ -21,6 +21,19 @@ public class ReducedErrorPruner {
      * @throws Exception 
      */
     public void prune(DecisionTreeNode trainedDecisionTree, Collection<CSVAttribute[]> validationExamples, int labelAttributeId) {
+    	prune(trainedDecisionTree, validationExamples, labelAttributeId, "accuracy", null);
+    }
+
+    /**
+     * Prunes the given decision tree in-place, but looks at the given metric instead of only accuracy.
+     *
+     * @param trainedDecisionTree The decision tree to prune.
+     * @param validationExamples  the examples to validate the pruning with.
+     * @param labelAttributeId    The label attribute.
+     * @param metric              "accuracy", "recall" or "f1"
+     * @param positiveLabelValue  the value that counts as positive for recall and f1
+     */
+    public void prune(DecisionTreeNode trainedDecisionTree, Collection<CSVAttribute[]> validationExamples, int labelAttributeId, String metric, String positiveLabelValue) {
 
 		// use of a FIFO list
     	LinkedList<DecisionTreeNode> nodes = new LinkedList<>();
@@ -33,7 +46,7 @@ public class ReducedErrorPruner {
     	
     	while (true) {
     		bestAccuracy = -1; // reset
-    		treeAccuracy = TreePerformanceUtils.getClassAccuracy((List<CSVAttribute[]>) validationExamples, labelAttributeId, trainedDecisionTree);
+    		treeAccuracy = metricScore((List<CSVAttribute[]>) validationExamples, labelAttributeId, trainedDecisionTree, metric, positiveLabelValue);
 
 			// pruning only works as long as the node is not a leaf
     		if (!trainedDecisionTree.isLeaf()) {
@@ -44,7 +57,7 @@ public class ReducedErrorPruner {
     		while (!nodes.isEmpty()) {
     			currentNode = nodes.pop();
     			currentNode.tempPrune();
-    			tempAccuracy = TreePerformanceUtils.getClassAccuracy((List<CSVAttribute[]>) validationExamples, labelAttributeId, trainedDecisionTree);
+    			tempAccuracy = metricScore((List<CSVAttribute[]>) validationExamples, labelAttributeId, trainedDecisionTree, metric, positiveLabelValue);
     			currentNode.reverseTempPrune();
     			
     			if (tempAccuracy > bestAccuracy) {
@@ -62,5 +75,17 @@ public class ReducedErrorPruner {
     		}
     	}
     }
+
+	// the score the pruner looks at, depending on the chosen metric
+	@SuppressWarnings("rawtypes")
+	private double metricScore(List<CSVAttribute[]> validationExamples, int labelAttributeId, DecisionTreeNode tree, String metric, String positiveLabelValue) {
+		if ("recall".equals(metric)) {
+			return TreePerformanceUtils.getClassRecall(validationExamples, labelAttributeId, positiveLabelValue, tree);
+		}
+		if ("f1".equals(metric)) {
+			return TreePerformanceUtils.getClassF1(validationExamples, labelAttributeId, positiveLabelValue, tree);
+		}
+		return TreePerformanceUtils.getClassAccuracy(validationExamples, labelAttributeId, tree);
+	}
 }
 
