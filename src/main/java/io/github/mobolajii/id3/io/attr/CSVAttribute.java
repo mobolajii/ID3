@@ -29,3 +29,4 @@ public interface CSVAttribute<T> /*extends Comparable<CSVAttribute<T>>, Cloneabl
  //   Object clone();
 
 }
+

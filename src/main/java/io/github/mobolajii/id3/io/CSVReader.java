@@ -24,39 +24,40 @@ public class CSVReader {
      * @throws IOException if something goes wrong. Exception should be handled at the calling function.
      */
     public static List<String[]> readCsvToArray(String relativePath, String delimiter, boolean ignoreHeader) throws IOException {
-		//Gueltigkeit der eingelesenen Datei ueberpruefen neue Liste erstellen für die Ausgabe
+		// check the validity of the read file, create new list for the output
 
 		if (relativePath != null && delimiter != null) {
     		File csvInput = new File(relativePath);
     		List<String[]> output = new ArrayList<>();
 
-			// BufferedReader nutzen um die Daten zeilenweise einzulesen
+			// use BufferedReader to read the data line by line
     		if (csvInput.exists()) {
     			BufferedReader bReader = new BufferedReader(new FileReader(csvInput));
     			String line;
 
-				// Header ignorieren, weil dieser nicht notwendig ist
+				// ignore header, because it is not necessary
     			if (ignoreHeader) {
     				bReader.readLine();
     			}
 
-				// So lange noch Zeilen vorhanden sind, teilt der StringTokenizer in einzelne Elemente ein (anhand Delimiter)
-				// Daten werden anschließend in String Array gespeichert
-				// und der Ausgabeliste hinzugefügt
+				// as long as there are lines left, the StringTokenizer splits into single elements (by delimiter)
+				// data is then stored in a string array
+				// and added to the output list
     			while ((line = bReader.readLine()) != null) {
     				StringTokenizer stringToken = new StringTokenizer(line, delimiter);
     				ArrayList<String> temp = new ArrayList<>();
 
-					// so lange noch Zeilen zum Einlesen vorhanden sind,
+					// as long as there are lines left to read,
     				while (stringToken.hasMoreTokens()) {
     					temp.add(stringToken.nextToken());
     				}
     				output.add(Arrays.copyOf(temp.toArray(), temp.toArray().length, String[].class));
     			}
-    			bReader.close(); // BufferedReader muss geschlossen werden
+    			bReader.close(); // BufferedReader has to be closed
     		} 
     		return output;
     	}
         return null;
     }
 }
+

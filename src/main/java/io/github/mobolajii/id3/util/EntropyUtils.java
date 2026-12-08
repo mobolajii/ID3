@@ -27,22 +27,22 @@ public class EntropyUtils {
     public static List<Double> calcInformationGain(Collection<CSVAttribute[]> matrix, int labelIndex) {
     	if (matrix != null && !matrix.isEmpty()) {
 
-			// Aufteilung in die beiden Auspraegungen, die das LabelAttribute annehmen kann (0,1)
+			// split into the two values the label attribute can take (0,1)
 			ArrayList<CSVAttribute[]> classificationVal0 = (ArrayList<CSVAttribute[]>) PartUtils.partByValue(matrix, labelIndex).get(0);
     		ArrayList<CSVAttribute[]> classificationVal1 = (ArrayList<CSVAttribute[]>) PartUtils.partByValue(matrix, labelIndex).get(1);
     		
     		if (labelIndex >= classificationVal0.get(0).length || labelIndex < 0) {
     			return null;
     		}
-    		// binaerer LabelIndex notwendig
+    		// binary labelIndex necessary
     		if (((CatAtt) classificationVal0.get(0)[labelIndex]).getBuilder().getCatVal().size() != 2) {
     			return null;
     		}
-    		// Anzahl der Klassifizierungen pro Auspraegung
+    		// number of classifications per value
     		double countClassification0 = classificationVal0.size();
     		double countClassification1 = classificationVal1.size();
 
-			// Entropy berechnen
+			// calculate entropy
     		double entropy = EntropyUtils.calcEntropy(countClassification0, countClassification1);
 
     		ArrayList<HashMap<String, Integer>> hashMapList1 = new ArrayList<>();
@@ -56,7 +56,7 @@ public class EntropyUtils {
     			arrayList.add(new ArrayList<>());
     		}
 
-			// Iteration über die erste Auspraegung
+			// iteration over the first value
     		for (int i = 0; i < classificationVal0.get(0).length; i++) {
     			for (CSVAttribute[] attributes : classificationVal0) {
     				if (i != labelIndex) {
@@ -72,7 +72,7 @@ public class EntropyUtils {
     			}
     		}
 
-			// Iteration über die zweite Auspraegung
+			// iteration over the second value
     		for (CSVAttribute[] csvAttributes : classificationVal1) {
     			if (i != labelIndex) {
     				String currentKey = (String) csvAttributes[i].getValue();
@@ -87,10 +87,10 @@ public class EntropyUtils {
     			}
     		}    		
     	}
-        // Output für den Informationsgehalt
+        // output for the information content
     	List<Double> infoList = new ArrayList<>();
 
-		// Berechnung des Informationsgewinns
+		// calculation of the information gain
     	for (int i = 0; i < classificationVal0.get(0).length; i++) {
     		if (i != labelIndex) {
     			
@@ -106,7 +106,7 @@ public class EntropyUtils {
     				double number1 = hashMap1.getOrDefault(currentKey, 0);
     				double number2 = hashMap2.getOrDefault(currentKey, 0);
 
-					// Entropy berechnen
+					// calculate entropy
     				double useEntropy = EntropyUtils.calcEntropy(number1, number2);
     				
     				count0ArrayList.add(number1);
@@ -144,3 +144,4 @@ public class EntropyUtils {
 		return -(number1 / (number1 + number2)) * lg(number1 / (number1 + number2)) - (number2 / (number1 + number2)) * lg(number2 / (number1 + number2));
 	}
 }
+

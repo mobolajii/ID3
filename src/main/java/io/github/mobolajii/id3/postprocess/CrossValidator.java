@@ -21,7 +21,7 @@ public class CrossValidator {
      * @param labelAttribute the label attribute.
      * @param trainFunction  the function to train the model with.
      * @param numFolds       the number of data folds.
-     * @return bestDecision der Baum mit der besten Abschaetzung
+     * @return bestDecision the tree with the best estimation
      *
      */
     @SuppressWarnings("rawtypes")
@@ -30,11 +30,11 @@ public class CrossValidator {
                                                           int numFolds) {
     	//
     	ArrayList<Collection<CSVAttribute[]>> subset = PartUtils.partByNumber(dataset, numFolds);
-    	DecisionTreeNode bestDecision = null; // Variable fuer den besten Baum
-    	double bestAccuracy = Double.MIN_VALUE; // Genauigkeitsberechnung mit der geringsten Laufzeit
-    	double tempAccuracy; // aktuell betrachtete Genauigkeitsberechnung
+    	DecisionTreeNode bestDecision = null; // variable for the best tree
+    	double bestAccuracy = Double.MIN_VALUE; // accuracy calculation with the lowest runtime
+    	double tempAccuracy; // currently considered accuracy calculation
 
-		// Aufteilung in die angegebenen Subsets und jedes in neue Liste speichern
+		// split into the given subsets and save each in a new list
     	for (int i = 1; i < numFolds; i++) {
     		ArrayList<CSVAttribute[]> currentList = new ArrayList<>();
     		for (int j = 0; j < subset.size(); j++) {
@@ -43,11 +43,11 @@ public class CrossValidator {
     			}
     		}
 
-			// fuer die erstellten Subsets einen Baum trainieren
-			// Genauigkeit berechnen
+			// train a tree for the created subsets
+			// calculate accuracy
     		DecisionTreeNode tree = trainFunction.apply(currentList, labelAttribute);
     		tempAccuracy = TreePerformanceUtils.getClassAccuracy((List<CSVAttribute[]>) subset.get(i), labelAttribute, tree);
-			// Accuracies vergleichen und die beste zurueckgeben
+			// compare accuracies and return the best one
 			if (tempAccuracy > bestAccuracy) {
     			bestAccuracy = tempAccuracy;
     			bestDecision = tree;
@@ -57,8 +57,8 @@ public class CrossValidator {
     }
     
     /**
-     * Durchfuehrung der CrossValidation mit dem pruned Datasets
-	 * Dadurch soll ueberprueft werden, ob sich die Performance verbessert hat
+     * Performing the cross validation with the pruned datasets
+	 * This is supposed to check if the performance has improved
      * 
      * @param dataset        the complete dataset to use.
      * @param labelAttribute the label attribute.
@@ -78,7 +78,7 @@ public class CrossValidator {
 		double bestAccuracy = Double.MIN_VALUE;
 		double tempAccuracy;
 
-		// Aufteilung
+		// split
 		for (int i = 1; i < numFolds; i++) {
 			ArrayList<CSVAttribute[]> currentList = new ArrayList<>();
 			for (int j = 0; j < subset.size(); j++) {
@@ -86,9 +86,9 @@ public class CrossValidator {
 					currentList.addAll(subset.get(j));
 				}
 			}
-			// Baum trainieren
+			// train tree
 			DecisionTreeNode tree = trainFunction.apply(currentList, labelAttribute);
-			// Den Baum prunen um ein overfitting der trainFunction zu vermeiden
+			// prune the tree to avoid overfitting of the trainFunction
 			ReducedErrorPruner pruning = new ReducedErrorPruner();
 			pruning.prune(tree, pruningDataset, labelAttribute);
 			tempAccuracy = TreePerformanceUtils.getClassAccuracy((List<CSVAttribute[]>) subset.get(i), labelAttribute, tree);
@@ -100,3 +100,4 @@ public class CrossValidator {
 		return bestDecision;
 	}
 }
+

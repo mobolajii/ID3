@@ -24,28 +24,28 @@ public class XMLWriter {
      * @throws IOException if something goes wrong.
      */
     public static void writeXML(String path, DecisionTreeNode decisionTree) throws IOException {
-    	Element firstShift = new Element("DecisionTree"); // Baum "erstellen"
-    	LinkedList<DecisionTreeNode> nodes = new LinkedList<>(); //Liste für die Knoten
-    	LinkedList<Element> link = new LinkedList<>();	// Liste fuer die einzelnen ELemente
-    	nodes.add(decisionTree); // erster Knoten wird hinzugefuegt
+    	Element firstShift = new Element("DecisionTree"); // "create" tree
+    	LinkedList<DecisionTreeNode> nodes = new LinkedList<>(); // list for the nodes
+    	LinkedList<Element> link = new LinkedList<>();	// list for the single elements
+    	nodes.add(decisionTree); // first node is added
     	link.add(firstShift);
 
-		// Fuer den Fall, dass die Liste der Knoten leer ist, ist die Baumerstellung beendet
-		// ansonsten wird die Schleife so lange durchlaufen, bis alle Knoten betrachtet worden sind
+		// in case the list of nodes is empty, the tree creation is finished
+		// otherwise the loop is run until all nodes have been looked at
     	while (!nodes.isEmpty()) {
     		DecisionTreeNode actualNode = nodes.pop();
-			// Wenn es sich um ein Blatt handelt, kann keine weitere Verzweigen erfolgen
-			// ansonsten wird ein neues XML Element erstellt
+			// if it is a leaf, no further branching can happen
+			// otherwise a new XML element is created
     		if (!actualNode.isLeaf()) {
     			Element nodeAttribute = new Element("Node");
     			nodeAttribute.setAttribute("attribute", actualNode.getAttribute());
-				// Wenn die Liste nicht leer ist, dann wird ein Link zum Attribut erstellt
+				// if the list is not empty, then a link to the attribute is created
     			if (!link.isEmpty()) {
     				link.pop().addContent(nodeAttribute);
     			}
 
-				// Solange der Index kleiner ist als die Kinder-Knoten, wird ein neues Element erstellt
-				// Kinder werden dann in der Liste hinzugefügt
+				// as long as the index is smaller than the child nodes, a new element is created
+				// children are then added to the list
     			for (int i = 0; i < actualNode.getChildren().size(); i++) {
     				Element nextShift = new Element("IF");
     				nextShift.setAttribute("value", actualNode.getValuesForChildren().get(i));
@@ -53,7 +53,7 @@ public class XMLWriter {
     				link.add(nextShift);
     				nodes.add(actualNode.getChildren().get(i));
     			}
-			  // Erstellung des Blattknotens und Hinzufügen des Links
+			  // creation of the leaf node and adding the link
     		} else {
     			Element thirdShift = new Element("LeafNode");
     			thirdShift.setAttribute("class", actualNode.getClassification());
@@ -62,7 +62,7 @@ public class XMLWriter {
     			}
     		}
     	}
-		// Dokument erstellen und als XML ausgeben
+		// create document and output as XML
     	Document ended = new Document(firstShift);
     	XMLOutputter xmlOutput = new XMLOutputter(Format.getPrettyFormat());
     	try(FileWriter fileWrite = new FileWriter(path)) {
@@ -70,3 +70,4 @@ public class XMLWriter {
     	}
     }
 }
+

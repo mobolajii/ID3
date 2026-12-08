@@ -12,7 +12,7 @@ import io.github.mobolajii.id3.io.attr.CatAtt;
 public class PartUtils {
 
 	/**
-	 * Unterteilung der Collection in mehrere Teile auf Basis von bestimmten Attributen
+	 * Subdivision of the collection into several parts based on certain attributes
 	 * @param examples
 	 * @param valueAttributeIndex
 	 * @return
@@ -45,7 +45,7 @@ public class PartUtils {
 	}
 
 	/**
-	 * Aufteilung in mehrere disjunkte Subsets von gleicher Groeße
+	 * Split into several disjoint subsets of equal size
 	 * @param examples
 	 * @param numOfPartition
 	 * @return
@@ -79,7 +79,7 @@ public class PartUtils {
 	}
 
 	/**
-	 * Aufteilung in mehrere Subsets nach Vorgabe in der Aufgabenstelleung (50 % zur Baumerstellung, 30 % zum Testen und 20 % zum Prunen)
+	 * Split into several subsets as given in the assignment (50 % for tree creation, 30 % for testing and 20 % for pruning)
 	 * @param examples
 	 * @param percentNewDataset
 	 * @return
@@ -99,10 +99,10 @@ public class PartUtils {
 			for (int i = 0; i < 2; i++ ) {
 				List<CSVAttribute[]> subset;
 				if (i == 1) {
-					// erstes Subset
+					// first subset
 					subset = new ArrayList<>(newDataset.subList(start, newDataset.size()));
 				} else {
-					// zweites Subset
+					// second subset
 					subset = new ArrayList<>(newDataset.subList(start, start + sizeOfSubset));
 				}
 				output.add(subset);
@@ -113,3 +113,4 @@ public class PartUtils {
 		return null;
 	}
 }
+

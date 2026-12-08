@@ -18,51 +18,52 @@ public class BinningDiscretizer {
      * @return the list of discretized examples.
      */
     public List<CSVAttribute[]> discretize(int numberOfBins, List<CSVAttribute[]> examples, int attributeId) {
-    	// Gueltigkeit des Dataset ueberprüfen
+    	// check the validity of the dataset
     	if (examples != null && !examples.isEmpty()) {
 
-			// Es duerfen nicht mehr Attribute enthalten sein, als in der Liste stehen
+			// there must not be more attributes contained than are in the list
 			if (attributeId >= examples.get(0).length || attributeId < 0) {
 				return null;
 			}
 
-			// Fuer den Fall, dass mehr Bins angegeben werden, als das Attribut Auspraegungen hat
+			// in case more bins are given than the attribute has distinct values
 			if (((ConAtt) examples.get(0)[attributeId]).getBuilder().getConVal().size() <= numberOfBins) {
 				System.out.println("Es wurden mehr Bins gewaehlt, als es Attributsauspraegungen gibt! Bitte korrigieren.");
 			}
 
-			// Nur kontinuierliche Attribute können diskretisiert werden
+			// only continuous attributes can be discretized
 			for (int i = 0; i < examples.size(); i++) {
     			if (ConAtt.class != examples.get(i)[attributeId].getClass()) {
     				return null;
     			}
     		}
 
-			double minimum = Double.MAX_VALUE; // Initialisierung mit dem hoechsten moeglichen Wert
-			double maximum = Double.MIN_VALUE; // Initialisierung mit dem niedrigsten moeglichen Wert
+			double minimum = Double.MAX_VALUE; // initialization with the highest possible value
+			double maximum = Double.MIN_VALUE; // initialization with the lowest possible value
 
-    		// Minimum und Maximum finden um danach die Bins festlegen zu koennen
+    		// find minimum and maximum to be able to set the bins afterwards
     		for (int i = 0; i < examples.size(); i++) {
     			ConAtt tempVal = (ConAtt) examples.get(i)[attributeId];
     			if ((double) tempVal.getValue() > maximum) {
     				maximum = (double) tempVal.getValue();
-    			} else if ((double) tempVal.getValue() < minimum) {
+    			}
+    			if ((double) tempVal.getValue() < minimum) {
     				minimum = (double) tempVal.getValue();
     			}
     		}
 
-			// Groeße des Intervals wird festgelegt, indem das Maximum vom Minimum subtrahiert wird und anschließend durch die Anzahl der Bins dividiert
+			// the size of the interval is set by subtracting the minimum from the maximum and then dividing by the number of bins
     		double sizeOfInterval = (maximum - minimum) / numberOfBins;
     		double tempVal = minimum + sizeOfInterval;
     		ArrayList<Double> interval = new ArrayList<>();
 
-			// Speicherung der Intervalle
+			// storing the intervals
     		for (int i = 0; i < numberOfBins-1; i++) {
     			interval.add(Math.round(tempVal * 100d) / 100d);
     			tempVal += sizeOfInterval;
     		}
 
-			// Anschließend wird das komplette Datset durchgegangen und die Ausgabe für den Baum erstellt
+			// afterwards the complete dataset is gone through and the output for the tree is created
     		for (int i = 0; i < examples.size(); i++) {
     			ConAtt att = (ConAtt) examples.get(i)[attributeId];
     			for (int j = 0; j < interval.size(); j++) {
@@ -87,3 +88,4 @@ public class BinningDiscretizer {
         return null;
     }
 }
+

@@ -14,9 +14,9 @@ public class TreePerformanceUtils {
 		double[] performance = new double[3];
 
 		/**
-		 * Berechnung der Performance
-		 * 0 = Klassifikationsguete
-		 * 1 = Praezision
+		 * Calculation of the performance
+		 * 0 = accuracy
+		 * 1 = precision
 		 * 2 = Recall
 		 */
 		if(!dataset.isEmpty() && root != null && labelIndex <= dataset.get(0).length) {
@@ -34,7 +34,7 @@ public class TreePerformanceUtils {
 				}
 				String actualClass = (String) dataset.get(i)[labelIndex].getValue();
 				String predictedClass = currentNode.getClassification();
-				// Klassifikationsguete
+				// accuracy
 				if (predictedClass.equals(actualClass)) {
 					predictionCount++;
 				}
@@ -51,14 +51,14 @@ public class TreePerformanceUtils {
 					}
 				}
 			}
-			performance[0] = (predictionCount / (double) dataset.size()) ; // Klassifikationsguete
-			// performance[] = (predictionCount / (double) dataset.size()) * 100; -> Falls Ausgabe in % gewuenscht ist
+			performance[0] = (predictionCount / (double) dataset.size()) ; // accuracy
+			// performance[] = (predictionCount / (double) dataset.size()) * 100; -> in case output in % is wanted
 
 			performance[1] = truePos / (double) (truePos + falsePos); // Precision
-			//performance[] = (truePos / (double) (truePos + falsePos)) * 100; -> Falls Ausgabe in % gewuenscht ist
+			//performance[] = (truePos / (double) (truePos + falsePos)) * 100; -> in case output in % is wanted
 
 			performance[2] = truePos / (double) positiveCount; // Recall
-			//performance[] = (truePos / (double) positiveCount) * 100; -> Falls Ausgabe in % gewuenscht ist
+			//performance[] = (truePos / (double) positiveCount) * 100; -> in case output in % is wanted
 				
 			return performance;
 		}
@@ -80,3 +80,4 @@ public class TreePerformanceUtils {
 		return getTreePerformance(examples, labelIndex, null, root)[0];
 	}
 }
+

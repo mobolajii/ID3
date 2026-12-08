@@ -3,8 +3,8 @@ package io.github.mobolajii.id3.io.attr;
 @SuppressWarnings("rawtypes")
 
 /**
- * Klasse für die kategorischen Attribute
- * @implements greift auf die Schnittstelle CSVAttribute zu und übernimmt hinterlegte Datentypen (Teil einer generischen Implementierung)
+ * Class for the categorical attributes
+ * @implements accesses the interface CSVAttribute and takes over the stored data types (part of a generic implementation)
  */
 public class CatAtt implements CSVAttribute {
 	String value;
@@ -22,9 +22,9 @@ public class CatAtt implements CSVAttribute {
 	}
 
 	/**
-	 * @Override weil damit die eingelesenen Werte aus CSVAttribute(Superclass) überschrieben werden können
+	 * @Override because the read values from CSVAttribute (superclass) can be overwritten with it
 	 *
-	 * Set Wert für das Attribut
+	 * Set value for the attribute
 	 *
 	 * @param value the value
 	 */
@@ -34,7 +34,7 @@ public class CatAtt implements CSVAttribute {
 	}
 
 	/**
-	 * Get Wert für Attribut
+	 * Get value for attribute
 	 *
 	 * @return
 	 */
@@ -44,7 +44,7 @@ public class CatAtt implements CSVAttribute {
 	}
 
 	/**
-	 * Get für Attribut Builder
+	 * Get for attribute builder
 	 *
 	 * @return builder
 	 */
@@ -52,3 +52,4 @@ public class CatAtt implements CSVAttribute {
 		return builder;
 	}
 }
+

@@ -31,19 +31,19 @@ public class DecisionTreeNode {
     public DecisionTreeNode() {
     	}
 
-    // Ein Knoten wird genutzt und dieser als Elternknoten gesetzt
+    // A node is used and set as the parent node
     public DecisionTreeNode(DecisionTreeNode parent) {
     	setParent(parent);
     }
 
-    // Wurzelknoten setzen; Elternknoten wird zum Wurzelknoten
+    // Set the root node; the parent node becomes the root node
     public void setRoot() {
     	setParent(null);
     	isRootNode = true;
     }
 
     /**
-     * @return Attribut des Knotens wird zurueckgegeben
+     * @return the attribute of the node is returned
      */
     public String getAttribute() {
     	return attribute;
@@ -55,7 +55,7 @@ public class DecisionTreeNode {
     
     /**
      * 
-     * @param classification des Knotens
+     * @param classification of the node
      */
     public void setClassification(String classification) {
     	this.classification = classification;
@@ -65,7 +65,7 @@ public class DecisionTreeNode {
     	return classification;
     }
 
-    // Alle Kindknoten werden zurückgegeben
+    // All child nodes are returned
     public ArrayList<DecisionTreeNode> getChildren() {
     	if (splits != null) {
     		return new ArrayList<>(splits.values());
@@ -74,7 +74,7 @@ public class DecisionTreeNode {
     	}
     }
 
-    // Werte für die Kindknoten
+    // Values for the child nodes
     public ArrayList<String> getValuesForChildren() {
     	if (splits != null) {
     		return new ArrayList<>(splits.keySet());
@@ -83,7 +83,7 @@ public class DecisionTreeNode {
     	}
     }
 
-    // Knoten wird als Blatt gesetzt
+    // Node is set as a leaf
     public void setLeaf(boolean status) {
     	isLeafNode = status;
     }
@@ -93,18 +93,18 @@ public class DecisionTreeNode {
     	splits = null;
     }
 
-    // Elternknoten auf NULL setzen für alle vorherigen Kindknoten
+    // Set parent node to NULL for all previous child nodes
     public void prune() {
     	getChildren().forEach(x -> x.setParent(null));
     	makeLeaf();
     }
 
-    // Ein nur voruebergehend genutzer Knoten fuer das Pruning
+    // A node only used temporarily for pruning
     public void tempPrune() {
     	setLeaf(true);
     }
 
-    // "Rueckgaengig" machen der vorherigen Aktion tempPrune
+    // "Undo" the previous tempPrune action
     public void reverseTempPrune() {
     	setLeaf(false);
     }
@@ -149,3 +149,4 @@ public class DecisionTreeNode {
     	return parent;
     }  
 }
+

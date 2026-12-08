@@ -2,14 +2,14 @@ package io.github.mobolajii.id3.io.attr;
 
 import java.util.ArrayList;
 
-//Instanzfeld der unterschiedlichen Attribute
+// instance field of the different attributes
 public class Builder {
 	private final String header;
 	private final ArrayList<String> catVal = new ArrayList<>();
 	private final ArrayList<String> conVal = new ArrayList<>();
 
 	/**
-	 * Konstruktormethode: Initialiserung der Instanz
+	 * Constructor method: initialization of the instance
 	 *
 	 * @param header
 	 */
@@ -18,7 +18,7 @@ public class Builder {
 	}
 
 	/**
-	 * Objekt der Klasse ConAtt (d.h. die kontinuierlichen Attribute)  werden erstellt
+	 * Objects of the class ConAtt (i.e. the continuous attributes) are created
 	 *
 	 * @param value
 	 * @return
@@ -29,8 +29,8 @@ public class Builder {
 	}
 
     /** 
-     * Methode, die den ert speichert, wenn conVal nicht in value enthalten ist
-     * Wenn dies der Fall ist, wird value hinzugefuegt
+     * Method that stores the value, if conVal is not contained in value
+     * If this is the case, value is added
 	 *
      * @param value
      */
@@ -52,7 +52,7 @@ public class Builder {
 	}
 
     /**
-     * Speicherplatz schaffen für spaeter
+     * make storage space for later
      */
 	public void clearConValue() {
 		conVal.clear();
@@ -60,23 +60,24 @@ public class Builder {
 
 
 	/**
-	 * @return Liste mit den kategorischen Werten zurueckgeben
+	 * @return return list with the categorical values
 	 */
 	public ArrayList<String> getCatVal() {
 		return catVal;
 	}
 
 	/**
-	 * @return Liste mit den kategorischen Werten zurueckgeben
+	 * @return return list with the categorical values
 	 */
 	public ArrayList<String> getConVal() {
 		return conVal;
 	}
 
 	/**
-	 * @return Den Namen des Attributes / Spaltenname
+	 * @return the name of the attribute / column name
 	 */
 	public String getHeader() {
 		return header;
 	}
 }
+

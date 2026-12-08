@@ -2,14 +2,14 @@ package io.github.mobolajii.id3.io.attr;
 
 @SuppressWarnings("rawtypes")
 /**
- * Klasse fuer kontinuierliche Attribute
+ * Class for continuous attributes
  */
 public class ConAtt implements CSVAttribute {
 	double value;
 	Builder builder;
 
 	/**
-	 * Constructor Methode für die Umwandlung von String zu Double
+	 * Constructor method for the conversion from String to Double
 	 * @param value
 	 * @param builder
 	 */
@@ -19,7 +19,7 @@ public class ConAtt implements CSVAttribute {
 	}
 
 	/**
-	 * Wert für das Attribut zuweisen und Umwandlung in Double
+	 * assign value for the attribute and conversion into Double
 	 */
 	@Override
 	public void setValue(Object value) {
@@ -35,3 +35,4 @@ public class ConAtt implements CSVAttribute {
 		return builder;
 	}
 }
+

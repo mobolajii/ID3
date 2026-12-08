@@ -43,25 +43,25 @@ public class ID3Utils {
     			}
     		}
 
-			// FIFO Liste erstellen
+			// create FIFO list
     		LinkedList<ArrayList<CSVAttribute[]>> subset = new LinkedList<>();
     		LinkedList<DecisionTreeNode> listNode = new LinkedList<>();
 
-			// Attribut mit dem hoechsten Informationsgewinn wird genommen
+			// the attribute with the highest information gain is taken
     		ArrayList<Double> infoGainList = (ArrayList<Double>) EntropyUtils.calcInformationGain(dataset, labelIndex);
     		int indexNextAttribute = getMaxElementsInList(infoGainList);
 
-			// Erstellung des Wurzelknotens
+			// creation of the root node
     		DecisionTreeNode rootNode = new DecisionTreeNode();
     		rootNode.setRoot();
     		rootNode.setAttIndex(indexNextAttribute);
     		rootNode.setAttribute(((CatAtt) dataset.get(0)[indexNextAttribute]).getBuilder().getHeader());
     		rootNode.setClassification(calcClassification(dataset, labelIndex, rootNode));
 
-			// Aufteilung auf Basis des Wertes mit dem hoechsten Informationsgewinn
+			// split based on the value with the highest information gain
     		ArrayList<Collection<CSVAttribute[]>> collectionArrayList = PartUtils.partByValue(dataset, indexNextAttribute);
 
-			// Hinzufuegen des Subsets zur FIFO Liste
+			// add the subset to the FIFO list
     		for (int i = 0; i < collectionArrayList.size(); i++) {
     			subset.add((ArrayList<CSVAttribute[]>) collectionArrayList.get(i));
     			String splitValue = ((CatAtt) dataset.get(0)[indexNextAttribute]).getBuilder().getCatVal().get(i);
@@ -73,7 +73,7 @@ public class ID3Utils {
     		while (!subset.isEmpty()) {
     			ArrayList<CSVAttribute[]> currentSubset = subset.pop();
 
-				// Blattknoten erstellen, wenn das current Subset leer ist
+				// create leaf node if the current subset is empty
     			if (currentSubset.isEmpty()) {
     				DecisionTreeNode newLeafNode = listNode.pop();
     				newLeafNode.setClassification(newLeafNode.getParent().getClassification());
@@ -81,7 +81,7 @@ public class ID3Utils {
     				continue;
     			}
 
-				// Blattknoten erstellen, wenn alle den selbsten Wert haben
+				// create leaf node if all have the same value
     			if (sameValue(currentSubset, labelIndex) != null) {
     				DecisionTreeNode  newLeafNode = listNode.pop();
     				newLeafNode.setClassification(sameValue(currentSubset, labelIndex));
@@ -89,11 +89,11 @@ public class ID3Utils {
     				continue;
     			}
 
-				// Auswahl des Attributes mit dem hoechsten Informationsgewinn
+				// selection of the attribute with the highest information gain
     			infoGainList = (ArrayList<Double>) EntropyUtils.calcInformationGain(currentSubset, labelIndex);
     			indexNextAttribute = getMaxElementsInList(infoGainList);
 
-				// alle Knoten wurden bereits überprüft -> Blattknoten erstellen
+				// all nodes have already been checked -> create leaf node
     			if (indexNextAttribute == -1) {
     				DecisionTreeNode newLeafNode = listNode.pop();
     				newLeafNode.setClassification(calcClassification(currentSubset, labelIndex, newLeafNode));
@@ -101,13 +101,13 @@ public class ID3Utils {
     				continue;
     			}
 
-				// wenn bis jetzt kein Blatt erstellt worden ist, muss ein normaler Knoten erstellt werden
+				// if no leaf has been created so far, a normal node has to be created
     			DecisionTreeNode newNode = listNode.pop();
     			newNode.setClassification(calcClassification(currentSubset, labelIndex, newNode));
     			newNode.setAttIndex(indexNextAttribute);
     			newNode.setAttribute(((CatAtt) dataset.get(0)[indexNextAttribute]).getBuilder().getHeader());
 
-				// erneute Aufteilung auf Basis des Wertes mit dem hoechsten Informationsgewinns
+				// split again based on the value with the highest information gain
     			ArrayList<Collection<CSVAttribute[]>> nextSubset = PartUtils.partByValue(currentSubset, indexNextAttribute);
     			
     			for (int i = 0; i < nextSubset.size(); i++) {
@@ -124,9 +124,9 @@ public class ID3Utils {
     }
 
 	/**
-	 * Groeße des Baums bestimmen
-	 * @param rootNode Wurzel des Baums
-	 * @return Anzahl der Knoten
+	 * Determine the size of the tree
+	 * @param rootNode root of the tree
+	 * @return number of nodes
 	 */
 	public static int getTSize(DecisionTreeNode rootNode) {
 		if (rootNode != null) {
@@ -149,10 +149,10 @@ public class ID3Utils {
 	}
 
 	/**
-	 * Ueberprueft, ob das Dataset für alle Attribute den gleichen Wert hat
-	 * @param examples zu ueberpruefendes Dataset
-	 * @param attributeIndex    Index des zu ueberpruefenden Attributes
-	 * @return Gibt den Wert zurück, wenn er fuer alle ueberprueften Elemente gleich ist
+	 * Checks if the dataset has the same value for all attributes
+	 * @param examples dataset to check
+	 * @param attributeIndex    index of the attribute to check
+	 * @return returns the value if it is the same for all checked elements
 	 */
 	public static String sameValue(Collection<CSVAttribute[]> examples, int attributeIndex) {
 		
@@ -176,11 +176,11 @@ public class ID3Utils {
 	}
 
 	/**
-	 * Berechnung der Klassifikation für einen Knoten
-	 * @param examples Dataset des Knoten
-	 * @param labelIndex Index des Label Attributes
-	 * @param node zu klassifizierender Knoten
-	 * @return die Klassifikation
+	 * Calculation of the classification for a node
+	 * @param examples dataset of the node
+	 * @param labelIndex index of the label attribute
+	 * @param node node to classify
+	 * @return the classification
 	 */
 	public static String calcClassification(List<CSVAttribute[]> examples, int labelIndex, DecisionTreeNode node) {
 		if (examples != null && !examples.isEmpty()) {
@@ -212,6 +212,10 @@ public class ID3Utils {
 			} if (count.get(classificationValue.get(1)) > count.get(classificationValue.get(0))) {
 				return classificationValue.get(1);
 			} else {
+				// on a tie take the value of the parent node, the root has none
+				if (node.getParent() == null) {
+					return classificationValue.get(0);
+				}
 				return node.getParent().getClassification();
 			}	
 		}		
@@ -233,3 +237,4 @@ public class ID3Utils {
 		return maxElements;
 	}
 }
+

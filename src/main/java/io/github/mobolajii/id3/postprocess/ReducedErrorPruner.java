@@ -22,25 +22,25 @@ public class ReducedErrorPruner {
      */
     public void prune(DecisionTreeNode trainedDecisionTree, Collection<CSVAttribute[]> validationExamples, int labelAttributeId) {
 
-		// Einsatz einer FIFO Liste
+		// use of a FIFO list
     	LinkedList<DecisionTreeNode> nodes = new LinkedList<>();
     	DecisionTreeNode currentNode;
     	DecisionTreeNode currentNodeForPrunning = null;
     	
-    	double tempAccuracy;  // Genauigkeit nach Abschneiden des Knotens
-    	double bestAccuracy;  // Beste Genauigkeit
-    	double treeAccuracy;  // Genauigkeit des Baums an sich
+    	double tempAccuracy;  // accuracy after cutting the node
+    	double bestAccuracy;  // best accuracy
+    	double treeAccuracy;  // accuracy of the tree itself
     	
     	while (true) {
     		bestAccuracy = -1; // reset
     		treeAccuracy = TreePerformanceUtils.getClassAccuracy((List<CSVAttribute[]>) validationExamples, labelAttributeId, trainedDecisionTree);
 
-			// Pruning funktioniert nur, solange der Knoten kein Blatt ist
+			// pruning only works as long as the node is not a leaf
     		if (!trainedDecisionTree.isLeaf()) {
     			nodes.add(trainedDecisionTree);
     		}
 
-			// ueber alle Knoten gehen und nach dem FIFO Prinzip arbeiten
+			// go over all nodes and work according to the FIFO principle
     		while (!nodes.isEmpty()) {
     			currentNode = nodes.pop();
     			currentNode.tempPrune();
@@ -57,9 +57,10 @@ public class ReducedErrorPruner {
     		if (bestAccuracy >= treeAccuracy) {
     			currentNodeForPrunning.prune();
     		} else {
-				// Abbruch, wenn nur eine schlechte Genauigkeit ermittelt wird
+				// abort if only a bad accuracy is determined
     			break;
     		}
     	}
     }
 }
+

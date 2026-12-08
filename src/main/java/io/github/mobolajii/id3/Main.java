@@ -24,7 +24,8 @@ public class Main {
     @SuppressWarnings("rawtypes")
 	public static void main(String[] args) {
     	try {
-    		 List<String[]> input = CSVReader.readCsvToArray("src/main/resources/churn_data.csv", ";", false);
+    		 String path = args.length > 0 ? args[0] : "src/main/resources/churn_data.csv";
+    		 List<String[]> input = CSVReader.readCsvToArray(path, ";", false);
     		 
     		 
     		 ArrayList<Builder> builders = new ArrayList<>();
@@ -58,17 +59,17 @@ public class Main {
     		 dataset = binningDiscretizer.discretize(4, dataset, 3); // Age
     		 dataset = binningDiscretizer.discretize(4, dataset, 4); // Tenure
     		 dataset = binningDiscretizer.discretize(4, dataset, 5); // Balance
-    		 //dataset = binningDiscretizer.discretize(4, dataset, 6); // NumOfProducts, weil kontinuierlich, aber eigentlich nur 4 Auspraegungen
+    		 //dataset = binningDiscretizer.discretize(4, dataset, 6); // NumOfProducts, because continuous, but actually only 4 distinct values
     		 dataset = binningDiscretizer.discretize(4, dataset, 9); // EstimatedSalary
     		 
     		 ArrayList<Collection<CSVAttribute[]>> useDataset = PartUtils.partByNumber(dataset, 2);
     		 ArrayList<Collection<CSVAttribute[]>> testDataset = PartUtils.partByPercent(useDataset.get(1), 40);
     		 
-    		 ArrayList<CSVAttribute[]> treeCreationDataset = (ArrayList<CSVAttribute[]>) useDataset.get(0); // 50 % fuer Baumerstellung
-    		 ArrayList<CSVAttribute[]> prunDataset = (ArrayList<CSVAttribute[]>) testDataset.get(0); // 20 % fuer Prunning
-    		 ArrayList<CSVAttribute[]> restTestDataset = (ArrayList<CSVAttribute[]>) testDataset.get(1); // 30 % für Test der Genauigkeit
+    		 ArrayList<CSVAttribute[]> treeCreationDataset = (ArrayList<CSVAttribute[]>) useDataset.get(0); // 50 % for tree creation
+    		 ArrayList<CSVAttribute[]> prunDataset = (ArrayList<CSVAttribute[]>) testDataset.get(0); // 20 % for pruning
+    		 ArrayList<CSVAttribute[]> restTestDataset = (ArrayList<CSVAttribute[]>) testDataset.get(1); // 30 % for accuracy testing
     		 
-    		 DecisionTreeNode decisionTree = ID3Utils.generateTree(treeCreationDataset, 10); // Baum erstellen
+    		 DecisionTreeNode decisionTree = ID3Utils.generateTree(treeCreationDataset, 10); // create tree
 
 			 DecisionTreeNode crossValidation = CrossValidator.performCrossValidation(treeCreationDataset, 10, generateTree, 5);
     		 
@@ -97,7 +98,7 @@ public class Main {
     	}
     }
 
-	// Fuer CrossValidation
+	// For CrossValidation
     static BiFunction<List<CSVAttribute[]>, Integer, DecisionTreeNode> generateTree = (x, y) -> {
     	try {
     		return ID3Utils.generateTree(x, y);
@@ -108,3 +109,4 @@ public class Main {
     	return null;
     };
 }
+
