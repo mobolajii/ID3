@@ -32,7 +32,7 @@ public class BinningDiscretizer {
 
 			// in case more bins are given than the attribute has distinct values
 			if (((ConAtt) examples.get(0)[attributeId]).getBuilder().getConVal().size() <= numberOfBins) {
-				System.out.println("Es wurden mehr Bins gewaehlt, als es Attributsauspraegungen gibt! Bitte korrigieren.");
+				System.out.println("More bins were chosen than there are distinct attribute values. Please reduce the number of bins.");
 			}
 
 			// only continuous attributes can be discretized

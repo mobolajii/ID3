@@ -76,20 +76,20 @@ public class Main {
     		 
     		 NumberFormat formate = new DecimalFormat("#0.0000");
     		 double[] treePerformance = TreePerformanceUtils.getTreePerformance(restTestDataset, 10, "1", crossValidation);
-    		 System.out.println("Baum vor dem Pruning: ");
-    		 System.out.println("Klassifikationsguete: " + formate.format(treePerformance[0]));
+    		 System.out.println("Tree before pruning:");
+    		 System.out.println("Accuracy: " + formate.format(treePerformance[0]));
     		 System.out.println("Precision: " + formate.format(treePerformance[1]));
     		 System.out.println("Recall: " + formate.format(treePerformance[2]));
-    		 System.out.println("Anzahl der Knoten: " + ID3Utils.getTSize(crossValidation) + "\n");
+    		 System.out.println("Number of nodes: " + ID3Utils.getTSize(crossValidation) + "\n");
     		 
     		 DecisionTreeNode prunedTree = CrossValidator.performCrossValidation(treeCreationDataset, 10, generateTree, prunDataset, 5);
     		 
     		 treePerformance = TreePerformanceUtils.getTreePerformance(restTestDataset, 10, "1", prunedTree);
-    		 System.out.println("Baum nach dem Pruning: ");
-    		 System.out.println("Klassifikationsguete: " + formate.format(treePerformance[0]));
+    		 System.out.println("Tree after pruning:");
+    		 System.out.println("Accuracy: " + formate.format(treePerformance[0]));
     		 System.out.println("Precision: " + formate.format(treePerformance[1]));
     		 System.out.println("Recall: " + formate.format(treePerformance[2]));
-    		 System.out.println("Anzahl der Knoten: " + ID3Utils.getTSize(prunedTree));
+    		 System.out.println("Number of nodes: " + ID3Utils.getTSize(prunedTree));
     		 
     		 System.out.println("\nPruned tree as text:");
     		 System.out.print(TreePrinter.print(prunedTree, "Exited"));

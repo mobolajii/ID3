@@ -57,7 +57,7 @@ public class Comparison {
 		System.out.println("Accuracy: " + formate.format(performance[0]));
 		System.out.println("Precision: " + formate.format(performance[1]));
 		System.out.println("Recall: " + formate.format(performance[2]));
-		System.out.println("Anzahl der Knoten: " + ID3Utils.getTSize(tree) + "\n");
+		System.out.println("Number of nodes: " + ID3Utils.getTSize(tree) + "\n");
 	}
 
 	// the same for the forest, every tree votes and the majority wins
@@ -90,6 +90,6 @@ public class Comparison {
 		System.out.println("Accuracy: " + formate.format(predictionCount / (double) testDataset.size()));
 		System.out.println("Precision: " + formate.format(truePos / (double) (truePos + falsePos)));
 		System.out.println("Recall: " + formate.format(truePos / (double) positiveCount));
-		System.out.println("Anzahl der Baeume: " + forest.getNumberOfTrees() + "\n");
+		System.out.println("Number of trees: " + forest.getNumberOfTrees() + "\n");
 	}
 }
