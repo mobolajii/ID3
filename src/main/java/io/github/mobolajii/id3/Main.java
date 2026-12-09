@@ -16,6 +16,7 @@ import io.github.mobolajii.id3.preprocess.BinningDiscretizer;
 import io.github.mobolajii.id3.tree.DecisionTreeNode;
 import io.github.mobolajii.id3.util.ID3Utils;
 import io.github.mobolajii.id3.util.PartUtils;
+import io.github.mobolajii.id3.util.TreePrinter;
 import io.github.mobolajii.id3.util.TreePerformanceUtils;
 
 
@@ -90,6 +91,9 @@ public class Main {
     		 System.out.println("Recall: " + formate.format(treePerformance[2]));
     		 System.out.println("Anzahl der Knoten: " + ID3Utils.getTSize(prunedTree));
     		 
+    		 System.out.println("\nBaum nach dem Pruning als Text:");
+    		 System.out.print(TreePrinter.print(prunedTree, "Exited"));
+
     		 XMLWriter.writeXML("decisionTree.xml", prunedTree); 		 
     		 
     		

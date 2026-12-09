@@ -4,6 +4,39 @@ My Java implementation of the ID3 decision tree algorithm. It reads a CSV file, 
 
 I built it for a uni course in 2022, but now expanding it for fun. 
 
+## What is ID3?
+ID3 (Iterative Dichotomiser 3, Ross Quinlan, 1986) is an algorithm that learns a decision tree from example data. A decision tree is a chain of questions about the attributes of one row, like "Is the age above 46?", and every answer leads to the next question until a leaf gives the class, here "customer leaves" or "customer stays".
+
+The algorithm builds the tree top down:
+
+1. Take all training rows. If they all have the same class, make a leaf with that class and stop.
+2. Otherwise pick the attribute that separates the classes best. "Best" is measured with entropy and information gain.
+3. Make one branch for every value of that attribute and hand each branch the rows with that value.
+4. Repeat from step 1 in every branch. If no attributes are left or a branch has no rows, make a leaf with the most common class.
+
+**Entropy** says how mixed the classes are. A group with only one class has entropy 0, a 50/50 group has the highest entropy (1 for two classes). It is `-sum(p * log2(p))` over the class shares `p`.
+
+**Information gain** is the entropy before a split minus the weighted entropy of the groups after it. The attribute with the highest gain removes the most uncertainty, so ID3 asks about that one first.
+
+ID3 only works with categorical attributes, that is why the continuous columns are cut into 4 bins first. It also keeps splitting until the training rows are pure, so the tree fits the training data too closely (overfitting). Reduced error pruning cuts branches that do not help on separate pruning data, and the random forest uses many trees that vote.
+
+## Tree printout
+After training, `Main` prints the pruned tree as text, one line per branch. Every question is an attribute with a question mark, the lines below it are its values, and the leaves show the class (`Exited = 1` means the customer leaves). This is the start of the output on the sample file:
+
+    Age?
+    ├─ kleiner oder gleich 33.75 → CreditScore?
+    │   ├─ kleiner oder gleich 512.5 → Exited = 0
+    │   ├─ mehr als 737.5 → Balance?
+    │   │   ├─ kleiner oder gleich 49967.46 → Geography?
+    │   │   │   ├─ France → Exited = 1
+    │   │   │   ├─ Germany → Exited = 0
+    │   │   │   └─ Spain → Exited = 0
+    │   │   ├─ mehr als 149902.37 → Exited = 1
+    ...
+    ├─ mehr als 59.25 → Exited = 1
+
+The code is in `TreePrinter`. The bin labels are German like the rest of the output.
+
 ## What it does
 - Reads semicolon-separated CSV files
 - Bins continuous attributes (4 bins)
