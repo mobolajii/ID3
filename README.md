@@ -2,7 +2,7 @@
 
 My Java implementation of the ID3 decision tree algorithm. It reads a CSV file, bins the continuous attributes, builds a tree with information gain, tests it with cross-validation, prunes it and writes the tree to XML.
 
-I built it for a uni course. Now I am expanding it. The comments are in English now, they were in German before.
+I built it for a uni course in 2022, but now expanding it for fun. 
 
 ## What it does
 - Reads semicolon-separated CSV files
