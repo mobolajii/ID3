@@ -37,20 +37,20 @@ public class BinningDiscretizerTest {
 	@Test
 	public void smallestValueLandsInFirstBin() {
 		List<CSVAttribute[]> result = new BinningDiscretizer().discretize(4, createDataset(), 0);
-		assertEquals("kleiner oder gleich 3.25", result.get(1)[0].getValue());
+		assertEquals("at most 3.25", result.get(1)[0].getValue());
 	}
 
 	@Test
 	public void biggestValueLandsInLastBin() {
 		List<CSVAttribute[]> result = new BinningDiscretizer().discretize(4, createDataset(), 0);
-		assertEquals("mehr als 7.75", result.get(0)[0].getValue());
+		assertEquals("more than 7.75", result.get(0)[0].getValue());
 	}
 
 	@Test
 	public void middleValueLandsInMiddleBin() {
 		List<CSVAttribute[]> result = new BinningDiscretizer().discretize(4, createDataset(), 0);
 		// 5 lies between 3.25 and 5.5
-		assertTrue(((String) result.get(2)[0].getValue()).startsWith("zwischen 3.25"));
+		assertTrue(((String) result.get(2)[0].getValue()).startsWith("between 3.25"));
 	}
 
 	@Test
@@ -69,8 +69,8 @@ public class BinningDiscretizerTest {
 		BinningDiscretizer discretizer = new BinningDiscretizer();
 		discretizer.discretize(4, createDataset(), 0);
 		// the intervals from above are used again for new values
-		assertEquals("kleiner oder gleich 3.25", discretizer.getBin(1.0, 0));
-		assertEquals("mehr als 7.75", discretizer.getBin(11.0, 0));
+		assertEquals("at most 3.25", discretizer.getBin(1.0, 0));
+		assertEquals("more than 7.75", discretizer.getBin(11.0, 0));
 	}
 
 	@Test
@@ -82,8 +82,8 @@ public class BinningDiscretizerTest {
 			dataset.add(new CSVAttribute[] { builder.conAtt(value) });
 		}
 		List<CSVAttribute[]> result = new BinningDiscretizer().discretize(4, dataset, 0);
-		assertEquals("kleiner oder gleich 3.25", result.get(0)[0].getValue());
-		assertEquals("mehr als 7.75", result.get(9)[0].getValue());
+		assertEquals("at most 3.25", result.get(0)[0].getValue());
+		assertEquals("more than 7.75", result.get(9)[0].getValue());
 	}
 }
 

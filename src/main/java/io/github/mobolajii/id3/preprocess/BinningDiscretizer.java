@@ -75,16 +75,16 @@ public class BinningDiscretizer {
     				if ((double) att.getValue() <= interval.get(j)) {
     					if ( j == 0) {
     						((ConAtt) examples.get(i)[attributeId]).getBuilder().clearConValue();
-    						examples.get(i)[attributeId] = ((ConAtt) examples.get(i)[attributeId]).getBuilder().catAtt("kleiner oder gleich " + interval.get(j));
+    						examples.get(i)[attributeId] = ((ConAtt) examples.get(i)[attributeId]).getBuilder().catAtt("at most " + interval.get(j));
     						break;
     					} else {
     						((ConAtt) examples.get(i)[attributeId]).getBuilder().clearConValue();
-    						examples.get(i)[attributeId] = ((ConAtt) examples.get(i)[attributeId]).getBuilder().catAtt("zwischen " + interval.get(j-1) + "und " + interval.get(j));
+    						examples.get(i)[attributeId] = ((ConAtt) examples.get(i)[attributeId]).getBuilder().catAtt("between " + interval.get(j-1) + " and " + interval.get(j));
     						break;
     					}
     				} else if (j == interval.size()-1) {
     					((ConAtt) examples.get(i)[attributeId]).getBuilder().clearConValue();
-    					examples.get(i)[attributeId] = ((ConAtt) examples.get(i)[attributeId]).getBuilder().catAtt("mehr als " + interval.get(j));
+    					examples.get(i)[attributeId] = ((ConAtt) examples.get(i)[attributeId]).getBuilder().catAtt("more than " + interval.get(j));
     				}
     			}
     		}
@@ -108,12 +108,12 @@ public class BinningDiscretizer {
     	for (int j = 0; j < interval.size(); j++) {
     		if (value <= interval.get(j)) {
     			if (j == 0) {
-    				return "kleiner oder gleich " + interval.get(j);
+    				return "at most " + interval.get(j);
     			}
-    			return "zwischen " + interval.get(j-1) + "und " + interval.get(j);
+    			return "between " + interval.get(j-1) + " and " + interval.get(j);
     		}
     	}
-    	return "mehr als " + interval.get(interval.size()-1);
+    	return "more than " + interval.get(interval.size()-1);
     }
 }
 

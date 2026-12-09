@@ -91,7 +91,7 @@ public class Main {
     		 System.out.println("Recall: " + formate.format(treePerformance[2]));
     		 System.out.println("Anzahl der Knoten: " + ID3Utils.getTSize(prunedTree));
     		 
-    		 System.out.println("\nBaum nach dem Pruning als Text:");
+    		 System.out.println("\nPruned tree as text:");
     		 System.out.print(TreePrinter.print(prunedTree, "Exited"));
 
     		 XMLWriter.writeXML("decisionTree.xml", prunedTree); 		 

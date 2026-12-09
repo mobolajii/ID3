@@ -24,18 +24,18 @@ ID3 only works with categorical attributes, that is why the continuous columns a
 After training, `Main` prints the pruned tree as text, one line per branch. Every question is an attribute with a question mark, the lines below it are its values, and the leaves show the class (`Exited = 1` means the customer leaves). This is the start of the output on the sample file:
 
     Age?
-    ├─ kleiner oder gleich 33.75 → CreditScore?
-    │   ├─ kleiner oder gleich 512.5 → Exited = 0
-    │   ├─ mehr als 737.5 → Balance?
-    │   │   ├─ kleiner oder gleich 49967.46 → Geography?
+    ├─ at most 33.75 → CreditScore?
+    │   ├─ at most 512.5 → Exited = 0
+    │   ├─ more than 737.5 → Balance?
+    │   │   ├─ at most 49967.46 → Geography?
     │   │   │   ├─ France → Exited = 1
     │   │   │   ├─ Germany → Exited = 0
     │   │   │   └─ Spain → Exited = 0
-    │   │   ├─ mehr als 149902.37 → Exited = 1
+    │   │   ├─ more than 149902.37 → Exited = 1
     ...
-    ├─ mehr als 59.25 → Exited = 1
+    ├─ more than 59.25 → Exited = 1
 
-The code is in `TreePrinter`. The bin labels are German like the rest of the output.
+The code is in `TreePrinter`.
 
 ## What it does
 - Reads semicolon-separated CSV files
@@ -127,9 +127,9 @@ A small HTTP service (only the JDK, no framework) that answers if a customer chu
 
 answers for example
 
-    {"churn":"1","path":["Age = zwischen 46.5und 59.25","IsActiveMember = 0","NumOfProducts = 3","Tenure = mehr als 7.5","HasCrCard = 1"]}
+    {"churn":"1","path":["Age = between 46.5 and 59.25","IsActiveMember = 0","NumOfProducts = 3","Tenure = more than 7.5","HasCrCard = 1"]}
 
-The continuous values are binned with the same intervals as the training data, the bin labels are still in German like the rest of the output.
+The continuous values are binned with the same intervals as the training data.
 
 ## Comparison with scikit-learn
 `compare_sklearn.py` trains the decision tree from scikit-learn on the same sample data, with the same binning and the same split (needs `pip install pandas scikit-learn`):
